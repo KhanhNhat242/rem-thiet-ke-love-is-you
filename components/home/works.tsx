@@ -1,16 +1,22 @@
 import Link from "next/link";
-import { SectionHead } from "@/components/ui/section-head";
+import { vn } from "@/lib/text";
 import { WorksGallery } from "./works-gallery";
 
 export function Works() {
   return (
     <section className="sec bg-white">
       <div className="wrap">
-        <SectionHead
-          title="Công trình chúng tôi đã làm"
-          action={<Link href="/dat-lich" className="link">Đặt lịch cho nhà bạn</Link>}
+        <h2 className="title text-center">{vn("Công trình chúng tôi đã làm")}</h2>
+        <WorksGallery
+          aside={
+            <>
+              <p className="text-muted">
+                {vn("Rèm hai lớp, rèm voan và rèm sáo, thiết kế và thi công tại nhà khách.")}
+              </p>
+              <Link href="/dat-lich" className="link mt-2 lg:mt-4">Đặt lịch cho nhà bạn</Link>
+            </>
+          }
         />
-        <WorksGallery />
       </div>
     </section>
   );

@@ -141,12 +141,12 @@ Nút nổi (F4) nằm ở layout chung.
 
 | Khối | Chữ tiêu đề | Chữ nội dung | Padding dọc PC / mobile | Nền |
 |---|---|---|---|---|
-| 1. Hero (vừa đúng 1 màn hình) | 6–9 từ, chứa khẩu hiệu "Về nhà thôi" | 16–22 từ + 1 nút + 1 link chữ | 88 / 52px (tối đa, co lại khi màn hình thấp) | Trắng |
+| 1. Hero (vừa đúng 1 màn hình) | 6–9 từ, chứa khẩu hiệu "Về nhà thôi" | 16–22 từ + thanh chọn loại rèm có nút "Đặt lịch đo tại nhà" + 1 link chữ | 40 / 28px (tối đa, co lại khi màn hình thấp) | Trắng |
 | 2. Năm loại rèm | 4–6 từ | Tên + 6–9 từ mỗi loại | 104 / 64px | Kem |
 | 3. Voan thêu và vintage | 5–8 từ | 18–24 từ mỗi mục + link xem mẫu | 104 / 64px | Trắng |
 | 4. Rèm tự động và mái che | 5–8 từ | 16–22 từ mỗi mục + link tư vấn | 96 / 60px | Tím than |
-| 5. Nhà mới / thay rèm cũ | 5–8 từ | 1 ảnh lớn + 2 mục chữ ngăn bằng đường kẻ, 14–20 từ mỗi mục, chung 1 nút | 104 / 64px | Kem |
-| 6. Ảnh công trình | 4–6 từ | 4–6 ảnh lớn, chú thích tên phòng; tiêu đề đã nói là công trình nên không lặp nhãn từng ảnh | 104 / 64px | Trắng |
+| 5. Nhà mới / thay rèm cũ | 5–8 từ, hai tầng: dòng nhỏ chữ thường, dòng lớn viết tay | Chữ bên trái trên nền kem có ảnh phòng in mờ; 2 mục chữ ngăn bằng đường kẻ, mỗi mục một biểu tượng nét mảnh (không vòng tròn), 14–20 từ mỗi mục, chung 1 nút; ảnh rèm dọc tràn mép phải (điện thoại: ảnh dưới chữ) | 104 / 64px | Kem |
+| 6. Ảnh công trình | 4–6 từ, căn giữa | 6 ảnh xếp đối xứng quanh một ảnh dọc lớn ở giữa. Máy tính 5 cột: câu giới thiệu + 1 ảnh, 2 ảnh chồng, ảnh giữa, 2 ảnh chồng, link đặt lịch. Chú thích tên phòng; tiêu đề đã nói là công trình nên không lặp nhãn từng ảnh. Không trích dẫn khách, không số liệu | 104 / 64px | Trắng |
 | 7. Mời đặt lịch | 6–9 từ | 14–20 từ + số điện thoại cỡ lớn, không ảnh | 96 / 60px | Tím than |
 | 8. Cửa hàng, bản đồ | Logo + tên | Địa chỉ, SĐT, bản đồ | 64 / 48px | Kem |
 
@@ -161,7 +161,7 @@ Footer nền tím than, nằm ngay dưới khối 8.
 | Phẳng, ít khung | Form, bản đồ, ô mời tư vấn | Class `card`: nền trắng, viền mảnh, bo 8px, **không** bóng, **không** nổi lên khi rê chuột. Ảnh và chữ đặt thẳng trên nền, không bọc thẻ |
 | Conversion-Optimized | Toàn site | Loại rèm → chi tiết → đặt lịch. Mỗi khối trang chủ có một lối đi tiếp. **Không** tạo cảm giác khẩn cấp |
 | Editorial Grid | Trang chủ: khối 3, 4, 6 | Mỗi khối một bố cục riêng, không lặp kiểu ảnh trái / chữ phải đảo chiều. Không dùng cho `/san-pham` |
-| Hero-Centric | Trang chủ: khối 1 | Tiêu đề viết tay, khẩu hiệu "Về nhà thôi", nút đặt lịch. Không glow, không pulse |
+| Hero-Centric | Trang chủ: khối 1 | Máy tính: tiêu đề viết tay và mô tả bên trái, chữ không đè lên ảnh; ảnh rèm lớn cách mép trên và dưới, tràn mép phải; con dấu chữ vòng tròn tĩnh ở khoảng trắng cạnh góc ảnh; thanh `card` nổi đè lên đáy ảnh gồm ô chọn loại rèm và nút đặt lịch, mở `/dat-lich?loai=<slug>`. Điện thoại: chữ trên, ảnh dưới, thanh chọn đè lên đáy ảnh, ẩn con dấu. Không glow, không pulse |
 | Rèm treo trên thanh | Trang chủ: khối 2 | Năm tấm ảnh cao treo dưới một thanh ray; voan thêu và vintage là hai tấm rộng. Ảnh buông xuống khi cuộn tới |
 | Micro-interactions | Bộ lọc, ảnh chi tiết, form, sao chép | 200–300ms, phản hồi khi nhấn, tắt khi người dùng giảm chuyển động |
 | Accessible & Ethical | Toàn site | Lỗi dưới trường, giữ dữ liệu, focus rõ, nhãn cho nút nổi |
@@ -276,3 +276,7 @@ Trên nền tím than, vàng cam đạt 5.78 nên dùng được; đỏ rượu 
 | 28/12/2026 | Dev | Xem hết kho tư liệu, cập nhật mục 8; không dùng ảnh 71–73; loại rèm lọc bằng `/san-pham?loai=<slug>` |
 | 28/12/2026 | Người dùng | Áp bộ style ở mục 6.2 cho mọi trang; thêm token chữ phụ trên nền tối và quy tắc chữ trên nền vàng cam (7.2); hiện "73K người theo dõi trên Facebook" ở khối cửa hàng và trang liên hệ. Hero ưu tiên ảnh sạch: ảnh số 3 cắt cả logo in sẵn |
 | 28/12/2026 | Người dùng | Bỏ các chi tiết giống website AI làm sẵn trên toàn site. Dev đổi 6.1 và 6.2 theo hướng phẳng, ít khung: thay Soft UI và Bento, tiêu đề hero dùng khẩu hiệu, chỉ còn hai chuyển động (rèm mở ở hero, rèm buông ở khối 2). Nhãn "Mẫu tham khảo" ghi một lần đầu danh sách và ở trang chi tiết |
+| 28/12/2026 | Người dùng | Làm lại bố cục hero theo ảnh mẫu người dùng gửi: cột chữ căn giữa bên trái, ảnh rèm tràn mép bên phải. Bỏ mép ảnh lượn theo dải lụa; giữ ảnh công trình số 3 và chuyển động rèm mở |
+| 28/12/2026 | Người dùng | Làm lại bố cục khối 5 (nhà mới / thay rèm cũ) theo ảnh mẫu người dùng gửi: tiêu đề hai tầng, mục chữ có biểu tượng, nền ảnh in mờ, ảnh rèm dọc bên phải |
+| 28/12/2026 | Người dùng | Làm lại bố cục hero theo ảnh mẫu thứ hai: ảnh lớn bên phải, thanh chọn loại rèm nổi đè đáy ảnh thay cho nút đặt lịch đơn, con dấu chữ vòng tròn. Bỏ logo, dải tím than và đường kẻ của bản hero trước |
+| 28/12/2026 | Người dùng | Làm lại bố cục khối 6 (công trình) theo ảnh mẫu người dùng gửi: tiêu đề căn giữa, ảnh xếp đối xứng quanh ảnh dọc ở giữa. Bỏ phần trích dẫn, số liệu và hình dán của mẫu vì chưa có dữ liệu thật |

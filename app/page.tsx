@@ -12,8 +12,8 @@ export default function HomePage() {
     <>
       <Hero />
       <CategoryShowcase />
-      <SignaturePair />
-      <SmartPair />
+      {/* <SignaturePair /> */}
+      {/* <SmartPair /> */}
       <ConsultCards />
       <Works />
       <BookingInvite />

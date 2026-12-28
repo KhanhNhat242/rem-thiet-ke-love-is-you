@@ -12,6 +12,7 @@ const PHRASES = [
   "hoài cổ",
   "tư vấn",
   "mái che",
+  "thi công",
 ];
 
 /** Dính 2–3 chữ cuối câu với nhau để không có chữ nào đứng lẻ ở dòng cuối. */

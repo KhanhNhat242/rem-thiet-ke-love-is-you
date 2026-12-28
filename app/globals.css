@@ -247,11 +247,6 @@
     text-decoration-color: var(--brand-amber);
   }
 
-  /* Mép ảnh lượn theo dải lụa trong logo */
-  .drape {
-    clip-path: url(#drape);
-  }
-
   /* Rèm mở khi vào trang */
   .curtain {
     position: absolute;

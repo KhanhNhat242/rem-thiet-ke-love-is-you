@@ -25,6 +25,23 @@ export const MessengerIcon = (p: Icon) => (
   </svg>
 );
 
+export const HouseIcon = (p: Icon) => (
+  <svg {...base} {...p}>
+    <path d="M3 10.5 12 3l9 7.5" />
+    <path d="M5 9v11.5h14V9" />
+    <path d="M10 20.5v-6h4v6" />
+  </svg>
+);
+
+export const RenewIcon = (p: Icon) => (
+  <svg {...base} {...p}>
+    <path d="M20 11a8 8 0 0 0-14.6-4.5L3.5 9" />
+    <path d="M3.5 4v5h5" />
+    <path d="M4 13a8 8 0 0 0 14.6 4.5l1.9-2.5" />
+    <path d="M20.5 20v-5h-5" />
+  </svg>
+);
+
 export const MenuIcon = (p: Icon) => (
   <svg {...base} {...p}>
     <path d="M4 7h16M4 12h16M4 17h16" />
