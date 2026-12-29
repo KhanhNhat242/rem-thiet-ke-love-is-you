@@ -352,9 +352,52 @@
   animation: lightbox-fade 0.3s ease-out;
 }
 
+/* Khối 2: băng chuyền loại rèm. Khung dài theo số bước để cuộn, phần bên trong ghim dưới header */
+.cat-track {
+  height: calc(100svh - var(--header-h) + (var(--steps, 4) + 0.35) * 180svh);
+}
+
+.cat-pin {
+  position: sticky;
+  top: var(--header-h);
+  height: calc(100svh - var(--header-h));
+  min-height: 34rem;
+}
+
+.cat-thumb {
+  width: clamp(8.5rem, 38vw, 12rem);
+  aspect-ratio: 4 / 3;
+}
+
+@media (min-width: 1024px) {
+  .cat-thumb {
+    width: clamp(11rem, 13vw, 16rem);
+  }
+}
+
+@keyframes cat-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.cat-text-in {
+  animation: cat-text-in 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (scripting: none) {
   [data-reveal] {
     clip-path: none;
+  }
+
+  .cat-track {
+    height: auto;
   }
 }
 
@@ -365,6 +408,14 @@
   }
 
   .lightbox-fade {
+    animation: none;
+  }
+
+  .cat-track {
+    height: auto;
+  }
+
+  .cat-text-in {
     animation: none;
   }
 

@@ -141,32 +141,36 @@ Nút nổi (F4) nằm ở layout chung.
 
 | Khối | Chữ tiêu đề | Chữ nội dung | Padding dọc PC / mobile | Nền |
 |---|---|---|---|---|
-| 1. Hero (vừa đúng 1 màn hình) | 6–9 từ, chứa khẩu hiệu "Về nhà thôi" | 16–22 từ + thanh chọn loại rèm có nút "Đặt lịch đo tại nhà" + 1 link chữ | 40 / 28px (tối đa, co lại khi màn hình thấp) | Trắng |
+| 1. Hero (tối đa 1 màn hình; máy tính không quá 46rem) | 6–9 từ, chứa khẩu hiệu "Về nhà thôi" | 16–22 từ + nút "Đặt lịch đo tại nhà" và link "Xem mẫu rèm" trên cùng một hàng | 40 / 28px (tối đa, co lại khi màn hình thấp) | Ảnh (máy tính) / Kem (điện thoại) |
 | 2. Năm loại rèm | 4–6 từ | Tên + 6–9 từ mỗi loại | 104 / 64px | Kem |
+| 2b. Mẫu nổi bật | 3–5 từ + link "Xem tất cả mẫu" | Đúng 2 hàng thẻ mẫu rèm (thẻ như `/san-pham`, nền ô kem): 4 / 6 / 8 mẫu ở 2 / 3 / 4 cột; ghi "mẫu tham khảo" một lần dưới tiêu đề | 104 / 64px | Trắng |
 | 3. Voan thêu và vintage | 5–8 từ | 18–24 từ mỗi mục + link xem mẫu | 104 / 64px | Trắng |
 | 4. Rèm tự động và mái che | 5–8 từ | 16–22 từ mỗi mục + link tư vấn | 96 / 60px | Tím than |
-| 5. Nhà mới / thay rèm cũ | 5–8 từ, hai tầng: dòng nhỏ chữ thường, dòng lớn viết tay | Chữ bên trái trên nền kem có ảnh phòng in mờ; 2 mục chữ ngăn bằng đường kẻ, mỗi mục một biểu tượng nét mảnh (không vòng tròn), 14–20 từ mỗi mục, chung 1 nút; ảnh rèm dọc tràn mép phải (điện thoại: ảnh dưới chữ) | 104 / 64px | Kem |
+| 5. Nhà mới / thay rèm cũ | 5–8 từ, hai tầng: dòng nhỏ chữ thường, dòng lớn viết tay | Ba cột trên nền kem: ảnh dọc lớn bên trái (mặt tiền nhà mới), chữ căn giữa ở giữa (tiêu đề, đường kẻ dọc mảnh, 1 đoạn 28–40 từ nói cả nhà mới lẫn thay rèm cũ, 1 nút), hai ảnh phòng xếp chồng bên phải. Điện thoại: chữ trên, dưới là ảnh dọc cạnh hai ảnh chồng | 104 / 64px | Kem |
 | 6. Ảnh công trình | 4–6 từ, căn giữa | 6 ảnh xếp đối xứng quanh một ảnh dọc lớn ở giữa. Máy tính 5 cột: câu giới thiệu + 1 ảnh, 2 ảnh chồng, ảnh giữa, 2 ảnh chồng, link đặt lịch. Chú thích tên phòng; tiêu đề đã nói là công trình nên không lặp nhãn từng ảnh. Không trích dẫn khách, không số liệu | 104 / 64px | Trắng |
 | 7. Mời đặt lịch | 6–9 từ | 14–20 từ + số điện thoại cỡ lớn, không ảnh | 96 / 60px | Tím than |
 | 8. Cửa hàng, bản đồ | Logo + tên | Địa chỉ, SĐT, bản đồ | 64 / 48px | Kem |
 
 Footer nền tím than, nằm ngay dưới khối 8.
 
-**Khoảng cách chung:** tiêu đề → nội dung 40–48px (PC), 28–32px (mobile); khe giữa các thẻ 24–28px (PC), 16px (mobile), riêng dãy rèm treo ở khối 2 khe 12px; bo góc 8px; đoạn văn rộng tối đa 540–600px.
+**Khoảng cách chung:** tiêu đề → nội dung 40–48px (PC), 28–32px (mobile); khe giữa các thẻ 24–28px (PC), 16px (mobile), riêng dải ảnh nhỏ ở khối 2 khe 12px (mobile) / 20px (PC); bo góc 8px; đoạn văn rộng tối đa 540–600px.
 
 ### 6.2. Style áp cho từng khối (người dùng chốt 28/12/2026)
 
 | Style | Dùng ở | Cách áp |
 |---|---|---|
-| Phẳng, ít khung | Form, bản đồ, ô mời tư vấn | Class `card`: nền trắng, viền mảnh, bo 8px, **không** bóng, **không** nổi lên khi rê chuột. Ảnh và chữ đặt thẳng trên nền, không bọc thẻ |
+| Phẳng, ít khung | Form, bản đồ, ô mời tư vấn | Class `card`: nền trắng, viền mảnh, bo 8px, **không** bóng, **không** nổi lên khi rê chuột. Ảnh và chữ đặt thẳng trên nền, không bọc thẻ (trừ thẻ mẫu rèm ở `/san-pham`) |
 | Conversion-Optimized | Toàn site | Loại rèm → chi tiết → đặt lịch. Mỗi khối trang chủ có một lối đi tiếp. **Không** tạo cảm giác khẩn cấp |
 | Editorial Grid | Trang chủ: khối 3, 4, 6 | Mỗi khối một bố cục riêng, không lặp kiểu ảnh trái / chữ phải đảo chiều. Không dùng cho `/san-pham` |
-| Hero-Centric | Trang chủ: khối 1 | Máy tính: tiêu đề viết tay và mô tả bên trái, chữ không đè lên ảnh; ảnh rèm lớn cách mép trên và dưới, tràn mép phải; con dấu chữ vòng tròn tĩnh ở khoảng trắng cạnh góc ảnh; thanh `card` nổi đè lên đáy ảnh gồm ô chọn loại rèm và nút đặt lịch, mở `/dat-lich?loai=<slug>`. Điện thoại: chữ trên, ảnh dưới, thanh chọn đè lên đáy ảnh, ẩn con dấu. Không glow, không pulse |
-| Rèm treo trên thanh | Trang chủ: khối 2 | Năm tấm ảnh cao treo dưới một thanh ray; voan thêu và vintage là hai tấm rộng. Ảnh buông xuống khi cuộn tới |
+| Hero-Centric | Trang chủ: khối 1 | Máy tính: ảnh rèm tràn cả khung; cột chữ căn giữa đặt trên mảng tường trống bên phải ảnh (chữ chỉ nằm trên vùng nền sáng, trơn của ảnh), gồm tên cửa hàng nhỏ, tiêu đề viết tay kẹp giữa hai đường kẻ mảnh, mô tả, nút "Đặt lịch đo tại nhà" (mở `/dat-lich`) và link "Xem mẫu rèm" thẳng hàng. Điện thoại: ảnh trên, chữ dưới trên nền kem. Không glow, không pulse |
+| Băng chuyền loại rèm | Trang chủ: khối 2 | Khối ghim lại khi cuộn. Ảnh lớn của loại đang xem (không có chữ đè); số thứ tự, tên, mô tả và nút xem mẫu nằm dưới tiêu đề khối (điện thoại: giữa tiêu đề và ảnh); dải ảnh nhỏ các loại tiếp theo nằm ngang. Cuộn thì dải trượt sang trái, ảnh nhỏ đầu dải vừa trượt vừa lớn dần tới đúng khung ảnh lớn rồi thành loại đang xem, chữ đổi theo. Mỗi bước ứng với 180svh cuộn, dải ảnh đuổi theo vị trí cuộn có độ trễ mềm. Có nút trước / sau (44px). Giảm chuyển động: không ghim, bấm nút để đổi |
+| Trang danh sách mẫu | `/san-pham` | Ảnh phòng rộng bo góc, tiêu đề viết tay cỡ lớn chữ trắng ở đáy ảnh (nền tím than mờ dần từ đáy); thanh trắng đè lên mép dưới ảnh gồm câu dẫn và nút "Đặt lịch đo tại nhà". Máy tính: cột "Loại rèm" bên trái (số mẫu mỗi loại, đứng yên khi cuộn) + lưới thẻ 3 cột; điện thoại: thanh lọc cuộn ngang, lưới 2 cột. Mỗi trang tối đa 9 mẫu; nhiều hơn thì phân trang qua `?trang=` (giữ `?loai=`; đổi loại thì về trang 1): "Trang trước" trái, số trang giữa, "Trang sau" phải; chuyển trang thì cuộn về đầu danh sách. Ô "Chưa thấy mẫu ưng ý?" chỉ ở trang cuối. Không ô tìm kiếm |
+| Thẻ mẫu rèm | `/san-pham`, mẫu liên quan ở trang chi tiết | Ô nền trắng bo 8px, không viền, không bóng; ảnh lùi vào trong; dưới ảnh là loại rèm (chữ nhỏ), tên mẫu, ứng dụng ở vị trí dòng giá (chưa có giá, Q5); nút tròn tím than có mũi tên ở góc dưới phải, cả thẻ bấm được |
+| Header hòa vào hero | Trang chủ, khi hero còn nằm dưới header | Hero kéo lên nằm dưới header; ở đầu trang header trong suốt hẳn, ảnh hero liền từ mép trên; bắt đầu cuộn thì hiện nền kem trong mờ (làm nhòe phía sau để chữ menu luôn đọc rõ), không viền, ẩn nút "Đặt lịch đo" (hero đã có nút đặt lịch). Cuộn qua hết hero: chuyển dần (0,5 giây) về nền trắng có viền, nút "Đặt lịch đo" hiện lại. Menu luôn nằm giữa chiều ngang màn hình. Giảm chuyển động: đổi ngay |
 | Micro-interactions | Bộ lọc, ảnh chi tiết, form, sao chép | 200–300ms, phản hồi khi nhấn, tắt khi người dùng giảm chuyển động |
 | Accessible & Ethical | Toàn site | Lỗi dưới trường, giữ dữ liệu, focus rõ, nhãn cho nút nổi |
 
-**Tránh kiểu mẫu sẵn (AI slop):** nút và nhãn bo tròn hết cỡ, thẻ đổ bóng nổi lên khi rê chuột, viền lượn sóng giữa các khối, ảnh nhỏ đè lên ảnh lớn, biểu tượng trong vòng tròn (trừ nút nổi F4), mọi khối cùng hiệu ứng trượt / mờ dần, một nhãn lặp lại dưới từng ảnh.
+**Tránh kiểu mẫu sẵn (AI slop):** nút và nhãn bo tròn hết cỡ, thẻ đổ bóng nổi lên khi rê chuột, viền lượn sóng giữa các khối, ảnh nhỏ đè lên ảnh lớn, biểu tượng trong vòng tròn (trừ nút nổi F4, nút trước / sau ở khối 2 và nút mũi tên trên thẻ mẫu rèm do người dùng chọn), mọi khối cùng hiệu ứng trượt / mờ dần, một nhãn lặp lại dưới từng ảnh.
 
 **Không dùng:** 3D Product Preview, Vintage Analog, Skeuomorphism, Sketch Hand-Drawn, Nature Distilled, Minimalist Monochrome.
 
@@ -250,6 +254,8 @@ Trên nền tím than, vàng cam đạt 5.78 nên dùng được; đỏ rượu 
 | **Q7** | Có ảnh rèm cầu vồng, tự động, mái che nét hơn không? | Dùng khung hình trích từ video của khách |
 | **Q8** | Ảnh nào là công trình thật của shop, được dùng ảnh nào? | Chỉ gọi là "công trình" với ảnh có dòng chữ thi công của shop; còn lại gọi là "mẫu tham khảo" |
 | **Q9** | Mục tiêu "bán hàng" có cần giỏ hàng và đặt mua trực tuyến không? | Không làm giỏ hàng, vì phiếu không liệt kê |
+| **Q10** | Ảnh phòng ăn rèm voan kem dùng ở hero (người dùng gửi 29/12/2026) có phải ảnh của khách, được phép dùng không? | Dùng làm ảnh hero, không gọi là "công trình"; nếu là ảnh ngoài kho thì thêm nhãn "Ảnh minh họa" và ghi nguồn |
+| **Q11** | Những mẫu nào là "mẫu nổi bật" cho trang chủ? | Lấy mẫu của hai loại nổi bật theo phiếu (voan thêu, vintage), xếp xen kẽ; đủ 2 hàng |
 
 ---
 
@@ -280,3 +286,20 @@ Trên nền tím than, vàng cam đạt 5.78 nên dùng được; đỏ rượu 
 | 28/12/2026 | Người dùng | Làm lại bố cục khối 5 (nhà mới / thay rèm cũ) theo ảnh mẫu người dùng gửi: tiêu đề hai tầng, mục chữ có biểu tượng, nền ảnh in mờ, ảnh rèm dọc bên phải |
 | 28/12/2026 | Người dùng | Làm lại bố cục hero theo ảnh mẫu thứ hai: ảnh lớn bên phải, thanh chọn loại rèm nổi đè đáy ảnh thay cho nút đặt lịch đơn, con dấu chữ vòng tròn. Bỏ logo, dải tím than và đường kẻ của bản hero trước |
 | 28/12/2026 | Người dùng | Làm lại bố cục khối 6 (công trình) theo ảnh mẫu người dùng gửi: tiêu đề căn giữa, ảnh xếp đối xứng quanh ảnh dọc ở giữa. Bỏ phần trích dẫn, số liệu và hình dán của mẫu vì chưa có dữ liệu thật |
+| 29/12/2026 | Người dùng | Làm lại bố cục hero theo ảnh mẫu thứ ba: ảnh phòng ăn rèm voan kem tràn cả khung, cột chữ căn giữa trên mảng tường trống bên phải, tiêu đề kẹp giữa hai đường kẻ mảnh. Thay ảnh công trình số 3 bằng ảnh người dùng gửi (Q10); bỏ con dấu chữ vòng tròn. Chữ được đặt trên vùng tường trơn của ảnh |
+| 29/12/2026 | Người dùng | Làm lại khối 2 (năm loại rèm) thành băng chuyền theo ảnh mẫu người dùng gửi: ảnh lớn có chữ đè, dải ảnh nhỏ trượt sang trái và phóng to dần khi cuộn trong khối. Thay chuyển động "rèm buông" ở khối 2 bằng chuyển động này; khối được ghim nên không còn padding dọc 104 / 64px |
+| 29/12/2026 | Người dùng | Làm lại thẻ mẫu rèm ở `/san-pham` theo ảnh mẫu người dùng gửi: ô nền trắng, ảnh lùi vào trong, loại rèm + tên + ứng dụng, nút tròn mũi tên góc dưới phải. Không hiện giá (Q5) |
+| 29/12/2026 | Người dùng | Khối 2: dải ảnh trượt chậm hơn (mỗi bước 120svh cuộn thay vì 80svh); chữ của loại đang xem chuyển ra dưới tiêu đề khối, không đè lên ảnh |
+| 29/12/2026 | Người dùng | Header trang chủ hòa vào hero: nền kem trong mờ, menu dồn sang cạnh logo khi còn ở hero; qua hết hero thì chuyển về header trắng, menu ở giữa, có chuyển động |
+| 29/12/2026 | Người dùng | Header ở đầu trang chủ trong suốt hẳn để mép trên trùng mép trên của hero; nền kem trong mờ chỉ hiện khi bắt đầu cuộn |
+| 29/12/2026 | Người dùng | Khối 2: giảm tiếp tốc độ trượt (mỗi bước 180svh cuộn) và thêm độ trễ mềm để lăn chuột nhanh vẫn trượt chậm |
+| 29/12/2026 | Người dùng | Làm lại bố cục khối 5 theo ảnh mẫu người dùng gửi: ảnh dọc trái, chữ căn giữa có đường kẻ dọc, hai ảnh chồng bên phải. Bỏ biểu tượng và nền ảnh in mờ |
+| 29/12/2026 | Người dùng | Khối 5: gộp hai mục "Nhà mới" / "Thay rèm cũ" thành một đoạn giới thiệu 3–4 dòng |
+| 29/12/2026 | Người dùng | Làm lại bố cục trang `/san-pham` theo ảnh mẫu người dùng gửi: banner ảnh có tiêu đề lớn, thanh trắng đè mép dưới, cột loại rèm bên trái, lưới 3 cột; giữ nguyên thẻ mẫu. Bỏ ô tìm kiếm và phân trang của mẫu vì phiếu không có và chỉ có 20 mẫu |
+| 29/12/2026 | Người dùng | Trang `/dat-lich` (máy tính): cột ảnh và liên hệ bên phải bám dưới header khi cuộn trong phạm vi form |
+| 29/12/2026 | Người dùng | Trang `/san-pham`: mỗi trang tối đa 9 mẫu, thêm phân trang `?trang=` |
+| 29/12/2026 | Người dùng | Thêm khối "Mẫu rèm nổi bật" dưới khối năm loại rèm, hiển thị 2 hàng thẻ mẫu (Q11) |
+| 29/12/2026 | Người dùng | Hero: bỏ thanh chọn loại rèm; nút "Đặt lịch đo tại nhà" đứng cạnh link "Xem mẫu rèm" trên cùng một hàng |
+| 29/12/2026 | Người dùng | Hero trên máy tính cao tối đa 46rem thay vì luôn bằng chiều cao màn hình, để màn hình lớn co theo bề ngang như các khối khác |
+| 29/12/2026 | Người dùng | Header: ẩn nút "Đặt lịch đo" khi còn ở hero; menu luôn nằm giữa chiều ngang màn hình (bỏ kiểu dồn sang cạnh logo) |
+| 29/12/2026 | Người dùng | Menu điện thoại: mở ra phủ từ dưới header tới hết màn hình, khóa cuộn trang khi đang mở; header nền trắng khi menu mở |

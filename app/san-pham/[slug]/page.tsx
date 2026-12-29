@@ -78,7 +78,7 @@ export default async function ProductPage({ params }: PageProps<"/san-pham/[slug
         </div>
         </div>
       </div>
-      <section className="sec bg-white">
+      <section className="sec bg-cream">
         <div className="wrap">
           <SectionHead title="Mẫu tham khảo khác" action={<Link href="/san-pham" className="link">Xem tất cả mẫu</Link>} />
           <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-7 md:gap-6">

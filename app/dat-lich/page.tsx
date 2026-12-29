@@ -28,6 +28,7 @@ export default function BookingPage() {
   return (
     <>
       <PageHead
+        centerBelowLg
         title="Đặt lịch đo tại nhà"
         lead="Để lại vài thông tin về căn nhà. Lịch chỉ được chốt khi cửa hàng liên hệ xác nhận với bạn."
       />
@@ -39,22 +40,25 @@ export default function BookingPage() {
         </Suspense>
         </div>
         <aside className="lg:pl-5">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-card">
-            <Image
-              src="/images/phong-khach-rem-hai-lop-nang-som.webp"
-              alt="Phòng khách sáng nắng với rèm voan trắng và rèm vải xám"
-              fill
-              loading="eager"
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="pt-6">
-            <h2 className="text-xl font-semibold lg:text-2xl">{vn("Muốn hỏi nhanh trước khi đặt?")}</h2>
-            <p className="mt-2 text-muted">{vn("Bạn gửi ảnh cửa sổ qua Zalo hoặc gọi cho cửa hàng để được tư vấn.")}</p>
-            <div className="mt-2 flex flex-wrap gap-x-7">
-              <a href={site.links.zalo} target="_blank" rel="noopener noreferrer" className="link">Nhắn Zalo</a>
-              <a href={site.links.call} className="link">Gọi {site.phoneDisplay}</a>
+          {/* Máy tính: bám dưới header khi cuộn trong phạm vi form, hết form thì trôi theo trang */}
+          <div className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-card">
+              <Image
+                src="/images/phong-khach-rem-hai-lop-nang-som.webp"
+                alt="Phòng khách sáng nắng với rèm voan trắng và rèm vải xám"
+                fill
+                loading="eager"
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="pt-6">
+              <h2 className="text-xl font-semibold lg:text-2xl">{vn("Muốn hỏi nhanh trước khi đặt?")}</h2>
+              <p className="mt-2 text-muted">{vn("Bạn gửi ảnh cửa sổ qua Zalo hoặc gọi cho cửa hàng để được tư vấn.")}</p>
+              <div className="mt-2 flex flex-wrap gap-x-7">
+                <a href={site.links.zalo} target="_blank" rel="noopener noreferrer" className="link">Nhắn Zalo</a>
+                <a href={site.links.call} className="link">Gọi {site.phoneDisplay}</a>
+              </div>
             </div>
           </div>
         </aside>

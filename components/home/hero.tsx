@@ -1,75 +1,54 @@
-import Form from "next/form";
 import Image from "next/image";
 import Link from "next/link";
-import { categories } from "@/data/categories";
 import { site } from "@/data/site";
 import { vn } from "@/lib/text";
 
-const stamp = `${site.slogan} · Rèm thiết kế · `;
-
-/** Vừa đúng một màn hình: chữ bên trái, ảnh lớn bên phải, thanh chọn loại rèm nổi đè đáy ảnh. */
+/**
+ * Cao tối đa một màn hình (máy tính: không quá 46rem, nên màn hình lớn co theo bề ngang như các khối khác), kéo lên nằm dưới header (header trong mờ khi còn ở hero). Máy tính: ảnh tràn cả khung, cột chữ căn giữa nằm trên mảng tường trống bên phải ảnh,
+ * tiêu đề kẹp giữa hai đường kẻ mảnh. Điện thoại: ảnh trên, chữ dưới trên nền kem.
+ */
 export function Hero() {
   return (
-    <section className="relative flex min-h-[calc(100svh-var(--header-h))] flex-col bg-white lg:block lg:h-[calc(100svh-var(--header-h))] lg:min-h-[36rem]">
-      <div className="wrap relative pt-[min(32px,4svh)] lg:flex lg:h-full lg:items-center lg:pt-0 lg:pb-[min(9rem,16svh)]">
-        <div className="lg:w-[34%]">
-          <h1 className="font-script text-[clamp(2.4rem,min(12vw,7svh),4rem)] leading-[1.15] font-bold lg:text-[clamp(3rem,min(4.6vw,9.5svh),5.5rem)]">
-            {vn(`${site.slogan}, chuyện rèm để chúng tôi lo`)}
+    <section data-hero className="relative -mt-[var(--header-h)] flex min-h-svh flex-col bg-cream lg:block lg:h-[min(100svh,46rem)] lg:min-h-[38rem]">
+      <div className="relative h-[calc(75vw+var(--header-h))] w-full overflow-hidden sm:h-[calc(56.25vw+var(--header-h))] lg:absolute lg:inset-0 lg:h-auto">
+        <Image
+          // TẠM Q10: ảnh người dùng gửi, chưa rõ có thuộc kho của khách không nên không gọi là "công trình".
+          src="/images/hero-phong-an-rem-voan-kem.webp"
+          alt="Phòng ăn với rèm voan trắng và rèm vải màu be buông sát trần, đèn chùm pha lê phía trên bàn đá"
+          fill
+          loading="eager"
+          fetchPriority="high"
+          sizes="100vw"
+          className="object-cover object-[30%_center] lg:object-right"
+        />
+        <span className="curtain curtain-l" aria-hidden />
+        <span className="curtain curtain-r" aria-hidden />
+      </div>
+
+      <div className="wrap relative z-10 flex flex-1 items-center py-[min(28px,4svh)] lg:h-full lg:justify-end lg:pt-[calc(var(--header-h)+min(40px,5svh))] lg:pb-[min(40px,5svh)]">
+        <div className="mx-auto flex w-full max-w-[34rem] flex-col items-center text-center lg:mx-0 lg:w-[40%] lg:mr-[3%] lg:max-w-none">
+          <h1 className="py-[min(1.25rem,2.5svh)] font-script leading-[1.1] font-bold">
+            <span className="block text-[clamp(3rem,min(15vw,9svh),4.5rem)] lg:text-[clamp(4rem,min(6.4vw,13svh),7.5rem)]">
+              {vn(`${site.slogan},`)}
+            </span>
+            <span className="mt-[min(0.5rem,1svh)] block text-[clamp(1.75rem,min(7vw,4.5svh),2.5rem)] lg:text-[clamp(2rem,min(2.8vw,6svh),3.25rem)]">
+              {vn("chuyện rèm để chúng tôi lo")}
+            </span>
           </h1>
-          <p className="mt-[min(1rem,2svh)] max-w-[30rem] text-muted md:text-lg lg:mt-[min(1.5rem,3svh)]">
+
+          <span aria-hidden className="h-px w-full bg-violet/25" />
+
+          <p className="mt-[min(1rem,2svh)] max-w-[30rem] text-muted md:text-lg">
             {vn("Love is You đến tận nhà đo và tư vấn, từ rèm cầu vồng kiểu Hàn Quốc tới voan thêu và vintage.")}
           </p>
-          <Link href="/san-pham" className="link mt-1 lg:mt-3">Xem mẫu rèm</Link>
+
+          {/* Dưới 640px xếp dọc để link không nằm dưới nút liên hệ nổi ở góc phải */}
+          <div className="mt-[min(1.5rem,3svh)] flex flex-col items-center gap-x-7 gap-y-1 sm:flex-row sm:flex-wrap sm:justify-center">
+            <Link href="/dat-lich" className="btn btn-wine">Đặt lịch đo tại nhà</Link>
+            <Link href="/san-pham" className="link">Xem mẫu rèm</Link>
+          </div>
         </div>
       </div>
-
-      <div className="relative mt-[min(1rem,2svh)] min-h-40 flex-1 lg:absolute lg:inset-y-[min(40px,5svh)] lg:right-0 lg:left-[40%] lg:mt-0 lg:min-h-0">
-        <svg
-          viewBox="0 0 120 120"
-          aria-hidden
-          className="absolute top-0 -left-[clamp(7.5rem,9vw,10rem)] hidden size-[clamp(6.5rem,8vw,9rem)] fill-violet lg:block"
-        >
-          <path id="stamp-ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" fill="none" />
-          <text className="text-[0.70rem] font-medium tracking-[0.14em] uppercase">
-            <textPath href="#stamp-ring" textLength="285">{stamp}</textPath>
-          </text>
-          <path d="M60 52c-3-6-12-5-12 2 0 6 12 13 12 13s12-7 12-13c0-7-9-8-12-2Z" className="fill-wine" />
-        </svg>
-
-        <div className="absolute inset-0 overflow-hidden">
-          <Image
-            src="/images/hero-phong-an-rem-hai-lop.webp"
-            alt="Rèm hai lớp màu xám trong phòng ăn trần cao, công trình của Love is You"
-            fill
-            loading="eager"
-            fetchPriority="high"
-            sizes="(min-width: 1024px) 60vw, 100vw"
-            className="object-cover object-[45%_55%]"
-          />
-          <span className="curtain curtain-l" aria-hidden />
-          <span className="curtain curtain-r" aria-hidden />
-        </div>
-      </div>
-
-      <Form
-        action="/dat-lich"
-        className="card relative z-10 mx-5 -mt-24 mb-[min(20px,3svh)] max-sm:mr-[4.75rem] flex flex-col gap-3 p-4 md:mx-10 sm:flex-row sm:items-end lg:absolute lg:bottom-0 lg:left-[max(40px,calc((100%-86rem)/2))] lg:m-0 lg:w-[min(48rem,58%)] lg:gap-6 lg:px-8 lg:py-6"
-      >
-        <label className="flex flex-1 flex-col gap-1 text-sm font-medium text-muted">
-          Bạn quan tâm loại rèm nào?
-          <select
-            name="loai"
-            defaultValue=""
-            className="min-h-11 border-b border-field bg-transparent pr-2 text-base font-medium text-violet"
-          >
-            <option value="">Chưa rõ, cần tư vấn</option>
-            {categories.map((c) => (
-              <option key={c.slug} value={c.slug}>{c.name}</option>
-            ))}
-          </select>
-        </label>
-        <button type="submit" className="btn btn-wine">Đặt lịch đo tại nhà</button>
-      </Form>
     </section>
   );
 }

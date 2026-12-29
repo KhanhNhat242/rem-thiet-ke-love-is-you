@@ -4,28 +4,42 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { categories, type CategorySlug } from "@/data/categories";
-import { bookingHref, categoryHref, findCategory, productsIn } from "@/lib/catalog";
+import { bookingHref, categoryHref, findCategory, PAGE_SIZE, pageCount, parsePage, productsIn } from "@/lib/catalog";
 import { site } from "@/data/site";
 import { vn } from "@/lib/text";
+import { Pagination } from "./pagination";
 import { ProductCard } from "./product-card";
 
 /** Số cột còn trống ở hàng cuối; hàng đã đầy thì thẻ mời tư vấn chiếm trọn một hàng. */
 const remaining = (count: number, cols: number) => cols - (count % cols);
 const span2 = ["", "col-span-1", "col-span-2"];
 const span3 = ["", "md:col-span-1", "md:col-span-2", "md:col-span-3"];
-const span4 = ["", "xl:col-span-1", "xl:col-span-2", "xl:col-span-3", "xl:col-span-4"];
 
 export function ProductBrowser() {
-  const slug = useSearchParams().get("loai");
-  return <ProductList active={findCategory(slug)?.slug} />;
+  const params = useSearchParams();
+  const active = findCategory(params.get("loai"))?.slug;
+  return <ProductList active={active} page={parsePage(params.get("trang"), productsIn(active).length)} />;
 }
 
-export function ProductList({ active }: { active?: CategorySlug }) {
-  const list = productsIn(active);
+export function ProductList({ active, page = 1 }: { active?: CategorySlug; page?: number }) {
+  const all = productsIn(active);
+  const pages = pageCount(all.length);
+  const list = all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const isLast = page === pages;
   const activeName = findCategory(active)?.name;
   const n = list.length;
   const narrow = remaining(n, 2) === 1;
   const navRef = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const shownPage = useRef(page);
+
+  // Chuyển trang: đưa đầu danh sách lên ngay dưới header thay vì về đầu trang
+  useEffect(() => {
+    if (shownPage.current === page) return;
+    shownPage.current = page;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    listRef.current?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  }, [page]);
 
   // Trên điện thoại thanh lọc cuộn ngang: đưa loại đang chọn vào giữa
   useEffect(() => {
@@ -37,49 +51,45 @@ export function ProductList({ active }: { active?: CategorySlug }) {
   const tabs = [{ slug: undefined, name: "Tất cả" }, ...categories];
 
   return (
-    <>
-      <nav ref={navRef} aria-label="Lọc theo loại rèm" className="relative -mx-5 mb-5 overflow-x-auto px-5">
-        <ul className="flex w-max gap-6 py-1 md:w-auto md:flex-wrap lg:gap-8">
+    <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start lg:gap-10 xl:gap-12">
+      {/* Điện thoại: thanh lọc cuộn ngang. Máy tính: cột loại rèm bên trái, đứng yên khi cuộn */}
+      <nav
+        ref={navRef}
+        aria-label="Lọc theo loại rèm"
+        className="relative -mx-5 mb-5 overflow-x-auto px-5 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:mx-0 lg:mb-0 lg:overflow-visible lg:px-0"
+      >
+        <h2 className="mb-3 hidden text-lg font-semibold lg:block">Loại rèm</h2>
+        <ul className="flex w-max gap-6 py-1 md:gap-5 lg:w-auto lg:flex-col lg:gap-1 lg:py-0">
           {tabs.map((t) => (
             <li key={t.name}>
               <Link
                 href={categoryHref(t.slug)}
                 scroll={false}
                 aria-current={t.slug === active ? "true" : undefined}
-                className="chip"
+                className="chip lg:flex lg:w-full lg:justify-between lg:gap-3 lg:rounded-card lg:border-0 lg:px-4 lg:hover:bg-white/60 lg:aria-[current]:bg-white"
               >
                 {t.name}
+                <span className="hidden text-sm text-muted tabular-nums lg:inline">{productsIn(t.slug).length}</span>
               </Link>
             </li>
           ))}
         </ul>
       </nav>
-      <p className="sr-only" role="status">
-        {`${activeName ?? "Tất cả loại rèm"}: ${n} mẫu`}
-      </p>
-      <p className="mb-6 text-sm text-muted lg:mb-8">{vn("Ảnh dưới đây là mẫu tham khảo.")}</p>
-      {/* key: đổi loại thì lưới hiện lại nhẹ nhàng */}
-      <ul key={active ?? "tat-ca"} className="lightbox-fade grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:gap-y-11 xl:grid-cols-4 xl:gap-x-7">
-        {list.map((p) => (
-          <li key={p.slug}>
-            <ProductCard product={p} />
-          </li>
-        ))}
-        <li className={`@container ${span2[remaining(n, 2)]} ${span3[remaining(n, 3)]} ${span4[remaining(n, 4)]}`}>
-          <div className="card flex h-full flex-col items-start justify-center gap-5 p-4 md:p-8 @3xl:flex-row @3xl:items-center @3xl:justify-between @3xl:p-10">
-            <div>
-            <h3 className="text-xl font-semibold text-balance lg:text-2xl">{vn("Chưa thấy mẫu ưng ý?")}</h3>
-            <p className={`mt-2 max-w-[36rem] text-muted ${narrow ? "max-md:hidden" : ""}`}>
-              {vn(`Kể cho chúng tôi về căn phòng, bạn sẽ được gợi ý ${activeName ? activeName.toLowerCase() : "loại rèm"} phù hợp.`)}
-            </p>
-            </div>
-            <div className="flex flex-wrap gap-2.5 max-md:w-full">
-              <Link href={bookingHref(active)} className="btn btn-wine max-md:flex-1 max-md:px-2">Đặt lịch tư vấn</Link>
-              <a href={site.links.zalo} target="_blank" rel="noopener noreferrer" className="btn btn-line max-md:flex-1 max-md:px-2">Nhắn Zalo</a>
-            </div>
-          </div>
-        </li>
-      </ul>
-    </>
+
+      <div ref={listRef} className="scroll-mt-[calc(var(--header-h)+1.5rem)]">
+        <p className="sr-only" role="status">
+          {`${activeName ?? "Tất cả loại rèm"}: ${all.length} mẫu${pages > 1 ? `, trang ${page} trên ${pages}` : ""}`}
+        </p>
+        {/* key: đổi loại hoặc đổi trang thì lưới hiện lại nhẹ nhàng */}
+        <ul key={`${active ?? "tat-ca"}-${page}`} className="lightbox-fade grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 xl:gap-6">
+          {list.map((p) => (
+            <li key={p.slug}>
+              <ProductCard product={p} />
+            </li>
+          ))}
+        </ul>
+        {pages > 1 && <Pagination active={active} page={page} pages={pages} />}
+      </div>
+    </div>
   );
 }

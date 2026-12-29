@@ -50,7 +50,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - **Font viết tay** chỉ cho tiêu đề lớn (từ 28px), không viết hoa toàn bộ, không dùng cho nút, menu, form, giá trị số, đoạn văn. Mọi font lấy qua `next/font`, phải có subset `vietnamese`.
 - **Logo:** dùng file khách gửi, không đổi màu, không bóp méo, không vẽ lại. Dùng `public/images/logo-love-is-you.webp` (nền trong suốt), chỉ đặt trên nền trắng hoặc kem.
 - **Phong cách** mềm mại, sang trọng: nhiều khoảng trắng, ảnh rèm là trọng tâm, bo góc nhẹ. Tránh gradient sặc sỡ, bóng đổ nặng, trái tim rải khắp trang.
-- **Chuyển động** chậm và nhẹ, chỉ có rèm mở ở hero và rèm buông ở khối 2 (`data-reveal` trong `globals.css`, dùng qua `components/ui/reveal.tsx`, không tự gắn). Không thêm hiệu ứng hiện dần cho các khối khác. Luôn tôn trọng `prefers-reduced-motion`.
+- **Chuyển động** chậm và nhẹ, chỉ có rèm mở ở hero, header đổi kiểu khi cuộn qua hero (`components/layout/header.tsx`) và băng chuyền loại rèm khi cuộn ở khối 2 (`components/home/category-carousel.tsx`). Không thêm hiệu ứng hiện dần cho các khối khác. Luôn tôn trọng `prefers-reduced-motion`.
 - **Không để một chữ đứng lẻ ở dòng cuối.** Mọi câu chữ hiển thị đi qua hàm `vn()` trong `lib/text.ts`.
 - **Khoảng cách** theo REQUIREMENTS 6.1, dùng class `wrap`, `sec`, `sec-violet`, `sec-store` trong `globals.css`. Cỡ chữ và khung tự lớn theo màn hình từ 1600px: dùng `rem`, không đặt `max-width` bằng px.
 - **Responsive** từ 360px, làm điện thoại trước. Vùng chạm tối thiểu 44px. Nút nổi không che nội dung.
